@@ -1,0 +1,474 @@
+/* =========================================
+   1. VARIABLES Y RESET
+   ========================================= */
+:root {
+    --primary-color: #004a99;
+    --secondary-color: #3f7ecb;
+    --accent-color: #e6b800; /* Dorado para detalles */
+    --text-color: #333;
+    --light-bg: #f2f6ff;
+    --white: #ffffff;
+    --dark: #1a1a1a;
+    --transition: all 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--light-bg);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Clases utilitarias */
+.section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2 {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--accent-color);
+    border-radius: 2px;
+}
+
+/* =========================================
+   2. HEADER Y NAVEGACIÓN
+   ========================================= */
+.header {
+    background: linear-gradient(to right, var(--dark), var(--primary-color));
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--accent-color);
+    transition: var(--transition);
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+.menu-btn {
+    display: none; /* Oculto en escritorio */
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 8px 12px;
+    font-size: 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* =========================================
+   3. SLIDER
+   ========================================= */
+.slider-container {
+    position: relative;
+    height: 80vh; /* Más alto para impacto */
+    overflow: hidden;
+}
+
+.slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--white);
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+/* Overlay oscuro para que se lea el texto sobre la imagen */
+.slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.slide h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.slide p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+}
+
+.cta-btn {
+    padding: 12px 30px;
+    background: var(--accent-color);
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+    transition: var(--transition);
+}
+
+.cta-btn:hover {
+    background: #ffd700;
+    transform: scale(1.05);
+}
+
+.slide-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    z-index: 10;
+    transition: var(--transition);
+}
+
+.slide-btn:hover {
+    background: var(--accent-color);
+    color: var(--dark);
+}
+
+#prev { left: 20px; }
+#next { right: 20px; }
+
+/* =========================================
+   4. NOSOTROS (Grid Flexible)
+   ========================================= */
+.content-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.text-col { flex: 1; min-width: 300px; }
+.img-col { flex: 1; min-width: 300px; }
+
+.img-nosotros {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 10px 10px 0px var(--primary-color);
+}
+
+.lista-ventajas {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.lista-ventajas li {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.lista-ventajas i {
+    color: var(--primary-color);
+    margin-right: 10px;
+}
+
+/* =========================================
+   5. CARRERAS (Cards)
+   ========================================= */
+.bg-light { background: white; }
+
+.carreras-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card-carrera {
+    background: var(--light-bg);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid #e1e1e1;
+}
+
+.card-carrera:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border-color: var(--primary-color);
+}
+
+.card-carrera i {
+    font-size: 3rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   6. GALERÍA
+   ========================================= */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.gitem {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Evita que la imagen se deforme */
+    border-radius: 8px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.gitem:hover {
+    transform: scale(1.03);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* =========================================
+   7. TABS (INFORMACIÓN)
+   ========================================= */
+.tabs-container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.tab {
+    background: transparent;
+    border: 2px solid var(--secondary-color);
+    color: var(--secondary-color);
+    padding: 10px 25px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 25px;
+    transition: var(--transition);
+}
+
+.tab.active, .tab:hover {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.tab-content {
+    display: none;
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+}
+
+.tab-content.active { display: block; }
+.tab-content ul { list-style: none; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   8. CONTACTO Y FORMULARIO
+   ========================================= */
+.bg-dark {
+    background: var(--dark);
+    color: white;
+}
+
+.bg-dark h2 { color: white; }
+
+.contact form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.form-group { margin-bottom: 20px; }
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.contact input, .contact textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-family: inherit;
+}
+
+.contact input:focus, .contact textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 5px rgba(63, 126, 203, 0.5);
+}
+
+.btn-submit {
+    width: 100%;
+    background: var(--primary-color);
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: var(--transition);
+}
+
+.btn-submit:hover {
+    background: var(--secondary-color);
+}
+
+/* =========================================
+   9. FOOTER
+   ========================================= */
+.footer {
+    background: #002a5c;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    border-top: 5px solid var(--accent-color);
+}
+
+.socials {
+    margin-top: 15px;
+}
+
+.socials a {
+    color: white;
+    font-size: 20px;
+    margin: 0 10px;
+    transition: var(--transition);
+}
+
+.socials a:hover { color: var(--accent-color); }
+
+/* =========================================
+   10. MEDIA QUERIES (RESPONSIVE)
+   ========================================= */
+@media (max-width: 768px) {
+    .header { padding: 15px 20px; }
+    
+    .menu-btn { display: block; } /* Mostrar botón hamburguesa */
+
+    /* Menú oculto por defecto en móvil */
+    .nav ul {
+        display: none; 
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--dark);
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    /* Clase que agregaremos con JS para mostrar menú */
+    .nav ul.show { display: flex; }
+
+    .slide h1 { font-size: 2rem; }
+    .slide p { font-size: 1.1rem; }
+    
+    .content-wrapper { flex-direction: column; }
+    .img-nosotros { margin-top: 20px; width: 100%; }
+}
